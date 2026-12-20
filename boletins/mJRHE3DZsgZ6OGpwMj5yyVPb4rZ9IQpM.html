@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim de Segurança Agility - Falhas no AzureClusterIdentity afetam CAPZ (CVE-2026-153061)</title>
+</head>
+<body style="margin:0;padding:0;background:#eef1f4;font-family:Segoe UI,Arial,Helvetica,sans-serif;color:#1f2a37;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f4;padding:24px 0;">
+  <tr><td align="center">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #d9dee5;">
+      <tr><td style="background:#4d8f12;padding:22px 32px;">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dff2c9;font-weight:600;">Agility Networks &middot; Alerta de Segurança</div>
+        <div style="font-size:20px;line-height:1.35;color:#ffffff;font-weight:700;margin-top:6px;">Boletim de Segurança Agility - Falhas no AzureClusterIdentity afetam CAPZ (CVE-2026-153061)</div>
+      </td></tr>
+      <tr><td style="background:#f6f9f2;border-bottom:1px solid #e3e9da;padding:12px 32px;font-size:13px;color:#4b5563;">
+        <strong>Tecnologia:</strong> Microsoft Azure &nbsp;|&nbsp; <strong>CVE:</strong> CVE-2026-153061 &nbsp;|&nbsp; <strong>Severidade:</strong> HIGH (8.5) &nbsp;|&nbsp; <strong>Data:</strong> 20/12/2026
+      </td></tr>
+      <tr><td style="padding:26px 32px 8px 32px;">
+        <div style="font-size:17px;line-height:1.45;font-weight:600;color:#111827;margin:0 0 6px 0;">Falhas de Segurança no AzureClusterIdentity Afetam Identidades Gerenciadas no CAPZ</div>
+        <h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Após a descoberta de duas falhas no Cluster API Provider Azure (CAPZ) versões 1.19.0 e posteriores, objetos AzureClusterIdentity do tipo UserAssignedIdentityCredential apresentaram problemas significativos.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">A vulnerabilidade permite que um locatário aponte para arquivos de credenciais de identidade não restritos, possibilitando a reutilização indevida do primeiro credencial em cache. Isso pode fazer o CAPZ agir como uma identidade gerenciada diferente no Azure.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Foi identificada uma inadequação na restrição de diretórios de credenciais e no chaveamento do cache de credenciais. As builds afetadas foram corrigidas nas versões v1.26.3, v1.27.2 e v1.28.2.</p>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Cluster API Provider Azure: Builds 1.19.0 e posteriores.</p>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Afeta clientes que utilizam AzureClusterIdentity, conectando via UserAssignedIdentityCredential.</p>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Exposição de credenciais;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Reutilização indevida de identidade;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Risco de acesso não autorizado;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Afeta especialmente ambientes de gestão de identidade, causando riscos de segurança.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">O problema é causado por restrições inadequadas de diretório, quebrando a segurança de credenciais;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">O erro é reproduzido de forma consistente após manipulação de AzureClusterIdentity com múltiplas identidades;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">A falha não impacta credenciais copiados diretamente, o problema ocorre na gestão de cache de identidades;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">A falha afeta principalmente organizações na nuvem.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Intromissão em credenciais outras;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Reutilização de cache inadequada.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Correção Oficial (Microsoft):</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">A Microsoft lançou uma atualização emergencial que corrige a gestão de credenciais e restaura a segurança:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Cluster API Provider Azure: Versão v1.26.3 ou superior;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Cluster API Provider Azure: Versão v1.27.2 ou superior.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Atualizar imediatamente para as versões corrigidas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Verificar logs de atividades suspeitas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Revisar políticas de segurança de identidade;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Monitorar atividades de credenciais;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Isolar serviços afetados;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Reforçar diretivas de segurança;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Realizar auditorias de compliance.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Reverter para versões anteriores;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Aplicar monitoramento rigoroso.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Referências:</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Link: NVD - National Vulnerability Database - CVE-2026-153061<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-153061" style="color:#2f6f0c;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-153061</a></p>
+      </td></tr>
+      <tr><td style="padding:18px 32px 26px 32px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280;">
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#6b7280;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
