@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim de Segurança Agility - Vulnerabilidade de Leitura Arbitrária de Arquivo no Cluster API Provider Azure (CVE-2026-153059)</title>
+</head>
+<body style="margin:0;padding:0;background:#eef1f4;font-family:Segoe UI,Arial,Helvetica,sans-serif;color:#1f2a37;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f4;padding:24px 0;">
+  <tr><td align="center">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #d9dee5;">
+      <tr><td style="background:#4d8f12;padding:22px 32px;">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dff2c9;font-weight:600;">Agility Networks &middot; Alerta de Segurança</div>
+        <div style="font-size:20px;line-height:1.35;color:#ffffff;font-weight:700;margin-top:6px;">Boletim de Segurança Agility - Vulnerabilidade de Leitura Arbitrária de Arquivo no Cluster API Provider Azure (CVE-2026-153059)</div>
+      </td></tr>
+      <tr><td style="background:#f6f9f2;border-bottom:1px solid #e3e9da;padding:12px 32px;font-size:13px;color:#4b5563;">
+        <strong>Tecnologia:</strong> Microsoft Azure &nbsp;|&nbsp; <strong>CVE:</strong> CVE-2026-153059 &nbsp;|&nbsp; <strong>Severidade:</strong> CRITICAL (9.6) &nbsp;|&nbsp; <strong>Data:</strong> 20/12/2026
+      </td></tr>
+      <tr><td style="padding:26px 32px 8px 32px;">
+        <div style="font-size:17px;line-height:1.45;font-weight:600;color:#111827;margin:0 0 6px 0;">Vulnerabilidade crítica no Cluster API Provider Azure permite leitura arbitrária de arquivos</div>
+        <h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Foi descoberta uma falha de segurança no Cluster API Provider Azure (CAPZ) versões 1.18.0 e posteriores, onde a configuração AzureClusterIdentity.spec.certPath faz com que o gerenciador de controlador do CAPZ leia um arquivo arbitrário do sistema de arquivos do próprio pod. O controlador de credenciais ASO copia o conteúdo do arquivo para o Secret do cluster.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Essa falha permite que um usuário injetado em clusters de gerenciamento leia qualquer arquivo acessível pelo controlador, inclusive o token Kubernetes ServiceAccount e tokens de identidade do Azure.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">A falha foi identificada nas versões a partir da 1.18.0, corrigida nas versões 1.26.3, 1.27.2 e 1.28.2.</p>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Cluster API Provider Azure: Builds 1.18.0 e posteriores.</p>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Afeta clientes que utilizam Kubernetes, conectando via CAPZ.</p>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Risco de exposição de dados sensíveis;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Possibilidade de acesso não autorizado a tokens de identidade;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Vazamento de informações seguras;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Afeta especialmente ambientes de gerenciamento de clusters, causando comprometimento de segurança.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">O problema é causado por uma vulnerabilidade de leitura de arquivos, quebrando a integridade de segurança;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">O erro é reproduzido de forma consistente após configuração incorreta do caminho de certificado;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">A falha não impacta usuários com permissões de administrador completo, o problema ocorre em ambientes com usuários não administradores;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">A falha afeta principalmente organizações que gerenciam clusters via CAPZ.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Acesso ao token ServiceAccount expõe o cluster;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Vulnerabilidade explorada por meio de objeto AzureClusterIdentity.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Correção Oficial (CAPZ):</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">A CAPZ lançou uma atualização emergencial que corrige a vulnerabilidade de leitura arbitrária de arquivo e restaura a segurança:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Cluster API Provider Azure: Versão 1.26.3 ou superior;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Cluster API Provider Azure: Versão 1.27.2 ou superior.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Atualizar imediatamente para uma versão corrigida;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Revisar permissões dos usuários em clusters de gerenciamento;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Monitorar logs de acesso para detectar atividades suspeitas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Revogar tokens comprometidos;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Reforçar políticas de acesso;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Implementar controle de acesso rígido;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Verificar integridade dos componentes de segurança.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Implementar monitoramento adicional para detectar exploração;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Limitar permissões temporariamente.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Referências:</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Link: NVD - National Vulnerability Database (NIST) - CVE-2026-153059<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-153059" style="color:#2f6f0c;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-153059</a></p>
+      </td></tr>
+      <tr><td style="padding:18px 32px 26px 32px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280;">
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#6b7280;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
