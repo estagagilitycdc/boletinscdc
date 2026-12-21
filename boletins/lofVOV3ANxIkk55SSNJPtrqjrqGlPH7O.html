@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletim de Segurança Agility - Vulnerabilidade em svgpath (CVE-2026-156024)</title>
+</head>
+<body style="margin:0;padding:0;background:#eef1f4;font-family:Segoe UI,Arial,Helvetica,sans-serif;color:#1f2a37;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef1f4;padding:24px 0;">
+  <tr><td align="center">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #d9dee5;">
+      <tr><td style="background:#4d8f12;padding:22px 32px;">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dff2c9;font-weight:600;">Agility Networks &middot; Alerta de Segurança</div>
+        <div style="font-size:20px;line-height:1.35;color:#ffffff;font-weight:700;margin-top:6px;">Boletim de Segurança Agility - Vulnerabilidade em svgpath (CVE-2026-156024)</div>
+      </td></tr>
+      <tr><td style="background:#f6f9f2;border-bottom:1px solid #e3e9da;padding:12px 32px;font-size:13px;color:#4b5563;">
+        <strong>Tecnologia:</strong> Node.js &nbsp;|&nbsp; <strong>CVE:</strong> CVE-2026-156024 &nbsp;|&nbsp; <strong>Severidade:</strong> HIGH (8.7) &nbsp;|&nbsp; <strong>Data:</strong> 21/12/2026
+      </td></tr>
+      <tr><td style="padding:26px 32px 8px 32px;">
+        <div style="font-size:17px;line-height:1.45;font-weight:600;color:#111827;margin:0 0 6px 0;">Vulnerabilidade em svgpath pode causar Denial of Service</div>
+        <h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Svgpath antes da versão 2.7.3 contém uma vulnerabilidade de negação de serviço baseada em expressão regular no padrão CMD_SPLIT_RE no arquivo lib/transform_parse.js, acessado via SvgPath.prototype.transform().</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Ataques podem incluir uma string transform com nome de comando e grande espaço em branco sem parêntese de fechamento para bloquear o loop de eventos do Node.js por segundos.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">A causa raiz foi identificada na implementação inadequada do padrão CMD_SPLIT_RE, afetando versões anteriores à 2.7.3.</p>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">[Sistema]: Builds [não informado pela NVD];</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">[Sistema]: Builds [não informado pela NVD].</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Afeta clientes que utilizam [serviços], conectando via [método].</p>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Bloqueio do evento loop do Node.js;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Possibilidade de negação de serviço;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Interrupção do funcionamento normal;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Afeta especialmente ambientes que utilizam transformações gráficas, causando lentidão e falhas no processamento.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">O problema é causado por padrão inadequado em expressões regulares, quebrando processamento de comandos;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">O erro é reproduzido de forma consistente após envio de strings malformadas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">A falha não impacta plataformas que não utilizam transformações SVG, o problema ocorre em sistemas baseados em Node.js;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">A falha afeta principalmente desenvolvedores e aplicações gráficas.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Detecção exige inspeção do código;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Dificuldade em mitigar sem atualização.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Correção Oficial (Fontello):</p>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">A Fontello lançou uma atualização emergencial que corrige a falha e restaura a funcionalidade:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Svgpath: Versão 2.7.3 ou superior.</p>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Atualizar para a versão 2.7.3 imediatamente;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Verificar logs para identificar explorações passadas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Reforçar a monitoração dos servidores;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Revisar rotinas de teste para strings de transformação;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Implementar validação de entrada;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Educar desenvolvedores sobre a vulnerabilidade;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Revisar dependências em outros projetos.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:16px 0 8px 0;color:#111827;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Isolar a execução de código gráfico;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#1f2a37;">Implementar filtros de entrada.</li></ul>
+<h2 style="font-size:16px;line-height:1.4;color:#2f6f0c;margin:26px 0 10px 0;padding:0 0 6px 0;border-bottom:2px solid #e3efd6;font-weight:700;">Referências:</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#1f2a37;">Link: National Vulnerability Database (NVD) - CVE-2026-156024<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156024" style="color:#2f6f0c;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-156024</a></p>
+      </td></tr>
+      <tr><td style="padding:18px 32px 26px 32px;border-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280;">
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#6b7280;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
