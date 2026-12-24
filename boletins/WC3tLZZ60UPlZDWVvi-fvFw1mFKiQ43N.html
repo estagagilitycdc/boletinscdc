@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Negação de Serviço por Expressão Regular no Open WebUI (CVE-2026-154789)</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+    .title { font-size: 21px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:26px;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:13px;line-height:1.4;color:#6e7191;">24/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:13px;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div class="title" style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Negação de Serviço por Expressão Regular no Open WebUI (CVE-2026-154789)</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>MySQL</td>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">CVE</span><br>CVE-2026-154789</td>
+          <td class="fact" width="28%" valign="top" style="padding:0 0 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">Severidade</span><br>MEDIUM (6.5)</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" style="padding:28px 36px 12px 36px;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Vulnerabilidade de negação de serviço na função LIKE customizada do SQLite no Open WebUI</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A partir da versão 0.11.2 do Open WebUI, plataforma de inteligência artificial auto-hospedada e projetada para operar totalmente offline, foi identificada uma vulnerabilidade na função LIKE customizada do SQLite com suporte a Unicode. As buscas realizadas pelos usuários passaram a ficar expostas a negação de serviço.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Um usuário aprovado pode bloquear um worker de requisições por meio da busca em chats ou da busca em arquivos. Na implantação padrão com SQLite e worker único, a plataforma pode deixar de responder.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa raiz está na conversão dos curingas dos padrões de busca fornecidos pelo usuário em uma expressão regular sujeita a backtracking excessivo (CWE-1333). São afetadas as versões a partir da 0.11.2 e anteriores à 0.12.0.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Open WebUI: Versões 0.11.2 até anteriores à 0.12.0.</p>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Afeta clientes que utilizam o Open WebUI com banco de dados SQLite, conectando via contas de usuário aprovadas com acesso às buscas em chats ou arquivos.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Bloqueio de workers de requisições da aplicação;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Indisponibilidade da plataforma na implantação padrão com SQLite e worker único;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Negação de serviço explorável remotamente por usuário autenticado e aprovado;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente ambientes auto-hospedados com SQLite e worker único, causando interrupção do acesso de todos os usuários à plataforma.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado pela conversão de curingas em expressão regular com backtracking excessivo, quebrando a função LIKE customizada do SQLite;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro é reproduzido de forma consistente após o envio de padrões de busca maliciosos por um usuário aprovado na busca em chats ou arquivos;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não impacta implantações com PostgreSQL e MySQL, o problema ocorre em implantações com SQLite;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente organizações que hospedam o Open WebUI localmente com o banco de dados SQLite.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">CVSS 3.1 com pontuação 6.5 (MEDIUM), vetor AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O impacto é restrito à disponibilidade, sem efeito sobre a confidencialidade e a integridade dos dados.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (Open WebUI):</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A Open WebUI lançou uma atualização emergencial que corrige o backtracking excessivo na função LIKE customizada do SQLite e restaura a disponibilidade das buscas em chats e arquivos:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Open WebUI: Versão 0.12.0 ou superior.</p>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o Open WebUI para a versão 0.12.0 ou superior;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Identificar instâncias do Open WebUI entre as versões 0.11.2 e 0.12.0;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar quais instâncias utilizam SQLite com worker único;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar as contas de usuários aprovados na plataforma;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Monitorar a responsividade dos workers e o uso das funções de busca;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Consultar o advisory oficial GHSA-q9fw-h4r9-jxf3 do Open WebUI;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Manter um processo contínuo de atualização da plataforma.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Restringir a aprovação de novos usuários a contas estritamente necessárias;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Avaliar o uso de PostgreSQL ou MySQL, que não registram a função afetada.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: NVD - National Vulnerability Database (NIST) - CVE-2026-154789<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154789" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-154789</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:12.5px;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Cibersegurança Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
