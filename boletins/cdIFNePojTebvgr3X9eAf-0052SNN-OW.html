@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Prototype Pollution Crítica no SeaDoc sdoc-server (CVE-2026-157897)</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+    .title { font-size: 21px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:26px;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:13px;line-height:1.4;color:#6e7191;">24/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:13px;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div class="title" style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Prototype Pollution Crítica no SeaDoc sdoc-server (CVE-2026-157897)</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>MySQL</td>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">CVE</span><br>CVE-2026-157897</td>
+          <td class="fact" width="28%" valign="top" style="padding:0 0 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">Severidade</span><br>CRITICAL (9.4)</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" style="padding:28px 36px 12px 36px;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Vulnerabilidade de prototype pollution no SeaDoc sdoc-server permite bypass de autenticação, SQL Injection e execução de comandos</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Foi publicada pela NVD em 22/12/2026 a vulnerabilidade CVE-2026-157897, que afeta o SeaDoc sdoc-server. A falha está na função applyOperations() e permite a escrita de chaves no Object.prototype por meio de operações slate manipuladas.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">O impacto prático é o comprometimento total do ambiente. Um atacante pode burlar verificações de autenticação, injetar comandos SQL pela conexão MySQL e executar comandos no sistema operacional via desserialização pickle do Seahub.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa raiz é a ausência de proteção contra caminhos __proto__ em operações set_node e insert_node, classificada como CWE-1321. São afetadas as versões do sdoc-server até a 3.0.11, inclusive.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">SeaDoc sdoc-server: Versões até a 3.0.11, inclusive;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Configurações CPE: Não informadas pela NVD.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Afeta clientes que utilizam o SeaDoc sdoc-server, conectando via usuário autenticado ou link de compartilhamento com permissão de edição.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Bypass das verificações de autenticação;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Injeção de SQL por meio da conexão MySQL;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Execução de comandos no sistema operacional via desserialização pickle do Seahub;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente ambientes que integram SeaDoc e Seahub com links de compartilhamento editáveis, causando comprometimento de confidencialidade, integridade e disponibilidade.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado por prototype pollution na função applyOperations(), quebrando os controles de autenticação do sdoc-server;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro é reproduzido de forma consistente após o envio de operações set_node e insert_node com caminhos __proto__;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não impacta usuários sem autenticação ou sem link de compartilhamento com edição, o problema ocorre no processamento de operações slate do sdoc-server;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente organizações que utilizam o SeaDoc sdoc-server para edição colaborativa de documentos.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">CVSS 4.0: 9.4 (CRITICAL), com vetor de ataque pela rede, baixa complexidade e privilégios baixos;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Status na NVD: Deferred, classificada como CWE-1321.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (haiwen):</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A haiwen lançou uma atualização que corrige a prototype pollution em applyOperations() e restaura a integridade das verificações de autenticação:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">sdoc-server: Versão que incorpora o commit 864c159b6a17431afcbaea3d290acde691a66f35 ou superior;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">sdoc-server: Versão que incorpora os Pull Requests 204 e 205 ou superior.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o sdoc-server para versão que contenha a correção oficial;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Identificar todas as instâncias do SeaDoc sdoc-server na versão 3.0.11 ou anteriores;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar os links de compartilhamento com permissão de edição ativos;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Analisar logs em busca de operações set_node e insert_node com caminhos __proto__;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar atividades anômalas no banco MySQL e no Seahub;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Restringir a exposição do sdoc-server à rede apenas ao necessário;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Aplicar o princípio do menor privilégio às contas com acesso de edição.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Desabilitar ou revogar links de compartilhamento com permissão de edição;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Restringir o acesso ao sdoc-server somente a usuários e redes confiáveis.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: NVD - National Vulnerability Database (NIST) - CVE-2026-157897<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157897" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-157897</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:12.5px;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Cibersegurança Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
