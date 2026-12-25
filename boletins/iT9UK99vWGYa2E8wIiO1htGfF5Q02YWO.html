@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Vazamento de credenciais no Argo CD via webhook forjado do Bitbucket Cloud (CVE-2026-159574)</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+    .title { font-size: 21px !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:26px;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:13px;line-height:1.4;color:#6e7191;">24/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:13px;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div class="title" style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Vazamento de credenciais no Argo CD via webhook forjado do Bitbucket Cloud (CVE-2026-159574)</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>Bitbucket</td>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">CVE</span><br>CVE-2026-159574</td>
+          <td class="fact" width="28%" valign="top" style="padding:0 0 12px 0;font-size:14px;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:12px;font-weight:400;color:#5b5e7d;">Severidade</span><br>HIGH (8.9)</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" style="padding:28px 36px 12px 36px;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Vulnerabilidade no Argo CD permite o roubo de credenciais de repositórios por meio de webhooks forjados do Bitbucket Cloud</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Foi publicada na NVD a vulnerabilidade CVE-2026-159574, que afeta o Argo CD. A falha permite que atacantes não autenticados obtenham credenciais de repositórios armazenadas na plataforma por meio de webhooks de push forjados do Bitbucket Cloud.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Na prática, o atacante que conhece o valor compartilhado do cabeçalho X-Hook-UUID pode enviar ao endpoint /api/webhook um payload que aponta para um host de API sob seu controle. Com isso, ele recebe usuários, senhas ou tokens de qualquer repositório configurado.</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa raiz é a exposição de credenciais protegidas de forma insuficiente (CWE-522). São afetadas as versões do Argo CD a partir da 3.1.0 e anteriores à 3.4.15, as versões a partir da 3.5.0 e anteriores à 3.5.9 e as versões a partir da 3.6.0 e anteriores à 3.6.3.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Argo CD: Versões 3.1.0 até anteriores à 3.4.15;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Argo CD: Versões 3.5.0 até anteriores à 3.5.9 e 3.6.0 até anteriores à 3.6.3.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Afeta clientes que utilizam o Argo CD com repositórios configurados e integração de webhooks do Bitbucket Cloud, conectando via endpoint /api/webhook.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Roubo de usuários, senhas e tokens de repositórios configurados no Argo CD;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Exploração remota por atacantes não autenticados, sem interação do usuário;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Comprometimento da confidencialidade das credenciais e dos sistemas que dependem delas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente ambientes que usam o Argo CD integrado ao Bitbucket Cloud, causando a exposição de credenciais de acesso a qualquer repositório configurado.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado pela proteção insuficiente de credenciais (CWE-522) no processamento de webhooks de push do Bitbucket Cloud, quebrando a confidencialidade das credenciais armazenadas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro é reproduzido de forma consistente após o envio ao /api/webhook de um payload forjado com o valor X-Hook-UUID compartilhado e um host de API controlado pelo atacante;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não exige autenticação nem interação do usuário, o problema ocorre no endpoint /api/webhook do Argo CD;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente organizações que utilizam o Argo CD com repositórios integrados ao Bitbucket Cloud.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Pontuação CVSS 4.0 de 8.9 (HIGH), com vetor de rede e alto impacto na confidencialidade;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Status da CVE na NVD: Received, sem configurações CPE informadas.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (Argo CD):</p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A Argo CD lançou uma atualização emergencial que corrige a exposição de credenciais via webhooks forjados do Bitbucket Cloud e restaura a proteção das credenciais de repositórios:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Argo CD (linha 3.4): Versão 3.4.15 ou superior;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Argo CD (linha 3.5): Versão 3.5.9 ou superior;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Argo CD (linha 3.6): Versão 3.6.3 ou superior.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o Argo CD para uma das versões corrigidas;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Identificar as instâncias do Argo CD com integração de webhooks do Bitbucket Cloud;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Rotacionar as credenciais de todos os repositórios configurados no Argo CD;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar os registros de requisições ao endpoint /api/webhook em busca de payloads com hosts de API desconhecidos;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Substituir o valor X-Hook-UUID compartilhado;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Restringir a exposição do endpoint /api/webhook a origens confiáveis;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Acompanhar os comunicados oficiais do projeto Argo CD.</li></ul>
+<p style="font-size:14px;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Restringir ou bloquear o acesso externo ao endpoint /api/webhook;</li><li style="font-size:14px;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Desativar a integração de webhooks do Bitbucket Cloud até a aplicação da correção.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:18px;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: NVD - National Vulnerability Database (NIST) - CVE-2026-159574<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159574" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-159574</a></p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: GitHub Security Advisory (argoproj/argo-cd) - GHSA-q4f6-wc8m-r246<br><a href="https://github.com/argoproj/argo-cd/security/advisories/GHSA-q4f6-wc8m-r246" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://github.com/argoproj/argo-cd/security/advisories/GHSA-q4f6-wc8m-r246</a></p>
+<p style="font-size:14px;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: VulnCheck - Argo CD 3.1.0 before 3.4.15, 3.5.0 before 3.5.9 and 3.6.0 before 3.6.3 Credential Leak via Bitbucket Webhook<br><a href="https://www.vulncheck.com/advisories/argo-cd-3.1.0-before-3.4.15-3.5.0-before-3.5.9-and-3.6.0-before-3.6.3-credential-leak-via-bitbucket-webhook" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://www.vulncheck.com/advisories/argo-cd-3.1.0-before-3.4.15-3.5.0-before-3.5.9-and-3.6.0-before-3.6.3-credential-leak-via-bitbucket-webhook</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:12.5px;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:15px;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Cibersegurança Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
