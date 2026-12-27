@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Falha de autenticação ausente no Websoft9 (CVE-2026-160024)</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:12pt;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:10pt;line-height:1.4;color:#6e7191;">27/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:10pt;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Falha de autenticação ausente no Websoft9 (CVE-2026-160024)</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>nginx</td>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">CVE</span><br>CVE-2026-160024</td>
+          <td class="fact" width="28%" valign="top" style="padding:0 0 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Severidade</span><br>Alta (8.7)</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" style="padding:28px 36px 12px 36px;word-break:break-word;overflow-wrap:anywhere;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Ausência de autenticação na API do apphub do Websoft9 permite controle do daemon Docker do host</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A NVD publicou a CVE-2026-160024, que afeta o Websoft9 em versões anteriores à 2.4.7. A falha está na API de controle do apphub, que ignora a verificação de chave de API em rotas específicas.</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Um atacante com execução de código em um contêiner de aplicação hospedada na rede Docker compartilhada do Websoft9 pode obter sessões administrativas do Portainer, Gitea e Nginx Proxy Manager. Com isso, também pode usar o websocket do terminal do host e controlar o daemon Docker do host.</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa é a ausência de autenticação nas rotas /integrations/, /apps/, /settings/ e /host-access/terminal/ws. São afetadas as versões do Websoft9 anteriores à 2.4.7.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Websoft9: versões anteriores à 2.4.7.</p>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Afeta clientes que utilizam aplicações hospedadas no Websoft9, conectando via rede Docker compartilhada do Websoft9.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Obtenção de sessões administrativas do Portainer, Gitea e Nginx Proxy Manager;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Acesso ao terminal do host por websocket;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Controle do daemon Docker do host;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente ambientes que hospedam múltiplas aplicações no Websoft9, causando comprometimento da confidencialidade, integridade e disponibilidade do host.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado pela omissão da verificação de chave de API na API do apphub, quebrando o controle de acesso às rotas administrativas;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A exploração ocorre a partir da execução de código em um contêiner hospedado na rede Docker compartilhada do Websoft9;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não exige autenticação nem interação do usuário, o problema ocorre na API de controle do apphub;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente organizações que utilizam o Websoft9 para hospedar aplicações em contêineres.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha foi classificada como CVSS 4.0: Alta (8.7) e associada à CWE-306;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O atacante pode chamar POST /api/integrations/session para obter as sessões administrativas. A NVD não informa exploração ativa.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (Websoft9):</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A Websoft9 lançou uma atualização que corrige a ausência de autenticação na API do apphub e restaura a verificação de chave de API nas rotas afetadas:</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Websoft9: Versão 2.4.7 ou superior.</p>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o Websoft9 para a versão 2.4.7 ou superior;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar a versão instalada do Websoft9 após a atualização;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar sessões administrativas do Portainer, Gitea e Nginx Proxy Manager em busca de acessos indevidos;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar o uso do websocket do terminal do host em busca de atividades incomuns;</li><li style="font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar o daemon Docker do host em busca de contêineres ou alterações não autorizadas.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Restringir a execução de código não confiável nas aplicações hospedadas na rede Docker compartilhada do Websoft9.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: NVD - National Vulnerability Database (NIST) - CVE-2026-160024<br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160024" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://nvd.nist.gov/vuln/detail/CVE-2026-160024</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:10pt;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:10pt;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Cibersegurança Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
