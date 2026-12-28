@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - PoC de RCE remota via TCP no kernel Linux</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:12pt;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:10pt;line-height:1.4;color:#6e7191;">28/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:10pt;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - PoC de RCE remota via TCP no kernel Linux</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <!--SO_BOLETIM-->
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>Linux</td>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">CVE</span><br>CVE-2026-99288, CVE-2019-10639</td>
+        </tr></table>
+      </td></tr>
+      <!--/SO_BOLETIM-->
+      <tr><td class="px" style="padding:28px 36px 12px 36px;word-break:break-word;overflow-wrap:anywhere;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Encadeamento de falhas no kernel Linux permite execução remota de código como root sem autenticação em servidores antigos</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Em 24 de dezembro de 2026, foi publicada uma pesquisa demonstrando que duas falhas já corrigidas no kernel Linux podem ser encadeadas para execução remota de código com privilégios de root. O teste usou um servidor Debian 9.1 Stretch com Nginx em configuração padrão.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A exploração ocorre pela rede, sem autenticação, bastando uma porta TCP aberta. A PoC pública criou um arquivo pertencente ao root no sistema de teste, sem demonstrar um shell interativo. Não se trata de uma divulgação zero-day.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa é uma condição de corrida com use-after-free nas opções IPv4 de sockets TCP, combinada a um vazamento de endereço do kernel (CVE-2019-10639) que enfraquece o KASLR. O teste usou o kernel backports 4.12.13-1~bpo9+1, e os kernels finais do Ubuntu 17.04 e do Fedora 24 mantêm ambas as falhas.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Debian 9.1 Stretch: kernel backports 4.12.13-1~bpo9+1, usado na demonstração;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Ubuntu 17.04 e Fedora 24: kernels finais dessas versões.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Kernel Linux 4.x a partir da 4.1 e 5.x anteriores à 5.0.8 (CVE-2019-10639), em servidores, roteadores e appliances com listener TCP exposto.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Execução remota de código com privilégios de root sem autenticação;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Bypass do KASLR por vazamento de endereço do kernel;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Risco de comprometimento total de servidores e appliances com kernels antigos;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente servidores expostos à internet e equipamentos com kernels de fabricante desatualizados, causando risco de controle total do sistema.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado por uma condição de corrida que gera use-after-free nas opções IPv4, quebrando a integridade da memória do kernel;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro é explorado remotamente após o envio de pacotes TCP e fragmentos IPv4 ao alvo, sem necessidade de login;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não está no Nginx nem em outras aplicações, o problema ocorre no tratamento de conexões TCP pelo kernel;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente organizações que mantêm sistemas Linux antigos ou sem suporte.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Não foi informada nota CVSS. Há PoC pública, validada em laboratório, sem garantia de funcionar em todos os servidores antigos;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A correção do NoisyTCP (CVE-2026-99288) não corrige as falhas usadas nesta cadeia.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (Linux/Debian):</p>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A comunidade do kernel Linux e a Debian disponibilizaram correções para as falhas usadas na cadeia:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Debian 9 Stretch (kernel padrão): pacote linux 4.9.168-1+deb9u5 ou superior;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel Linux (CVE-2019-10639): versão 5.0.8 ou superior.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o kernel para a versão corrigida informada pelo fabricante da distribuição;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Reiniciar o sistema e verificar se o kernel atualizado está em execução;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Identificar o kernel em uso com uname -r e comparar com os registros de segurança do fabricante;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Priorizar a verificação de servidores expostos à internet;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar roteadores e appliances internos que possam executar kernels antigos de fabricante;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Confirmar nos avisos da distribuição qual pacote contém a correção;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Migrar sistemas sem suporte, como o Debian 9 Stretch, para uma versão mantida.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Restringir o acesso de rede aos hosts afetados enquanto a migração é planejada;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Considerar que a restrição reduz a exposição, mas não remove o código vulnerável.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Cyber Security News - Linux TCP RCE Exploit Allows Remote Root Access Without Authentication on Older Servers<br><a href="https://cybersecuritynews.com/linux-tcp-rce-exploit/" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://cybersecuritynews.com/linux-tcp-rce-exploit/</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Debian Security Tracker - CVE-2019-10639<br><a href="https://security-tracker.debian.org/tracker/CVE-2019-10639" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://security-tracker.debian.org/tracker/CVE-2019-10639</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Debian - Debian &quot;stretch&quot; Release Information<br><a href="https://www.debian.org/releases/stretch/index.en.html" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://www.debian.org/releases/stretch/index.en.html</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Project V4bel - THE TCP RCE: The Remote Write Missing from the Patch Notes<br><a href="https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://v4bel.github.io/linux/2026/12/24/the-tcp-rce.html</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:10pt;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:10pt;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Time de Cibersegurança - Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
