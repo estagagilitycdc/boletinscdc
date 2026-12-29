@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Vulnerabilidade no xmlseclibs para PHP</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:12pt;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:10pt;line-height:1.4;color:#6e7191;">29/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:10pt;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Vulnerabilidade no xmlseclibs para PHP</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <!--SO_BOLETIM-->
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>PHP</td>
+        </tr></table>
+      </td></tr>
+      <!--/SO_BOLETIM-->
+      <tr><td class="px" style="padding:28px 36px 12px 36px;word-break:break-word;overflow-wrap:anywhere;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Vulnerabilidade no xmlseclibs para PHP permite que aplicações aceitem assinaturas XML forjadas como válidas</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Em 26 de dezembro, o mantenedor do xmlseclibs, biblioteca PHP com mais de 101 milhões de instalações no Packagist, divulgou uma falha no aviso GHSA-mwcm-wf7h-hmgq. A falha não possui CVE atribuída.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A falha pode fazer com que aplicações aceitem conteúdo XML fornecido por um atacante como devidamente assinado, mesmo sem segredo válido configurado. A publicação não menciona exploração ativa.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa é a ausência de rejeição de chave de verificação vazia no método HMAC-SHA1. São afetadas as versões 3.2.0 e anteriores, 4.0.0 a 4.0.2 e 5.0.0 a 5.0.2.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">xmlseclibs 3.x: versões 3.2.0 e anteriores, que aceitam chaves vazias e chaves não carregadas;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">xmlseclibs 4.x: versões 4.0.0 a 4.0.2, que aceitam chaves vazias;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">xmlseclibs 5.x: versões 5.0.0 a 5.0.2, com exposição menor por HMAC-SHA1 vir desativado por padrão.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Afeta clientes que utilizam aplicações PHP com robrichards/xmlseclibs como dependência direta ou indireta, conectando via verificação de assinaturas XML com HMAC-SHA1.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Aceitação de documentos XML forjados como assinados por fonte confiável;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Comprometimento da integridade de dados validados por assinatura XML;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Risco em decisões de confiança sobre mensagens SAML de identidade;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente ambientes com single sign-on baseado em SAML, causando possível confiança indevida em mensagens forjadas.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado pela aceitação de chave HMAC vazia, quebrando a verificação de assinaturas XML;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro ocorre quando a aplicação não carrega um segredo válido e aceita o algoritmo HMAC-SHA1;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não impacta aplicações que sempre carregam segredo, certificado ou chave pública não vazios, o problema ocorre na verificação HMAC-SHA1;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente aplicações PHP que validam assinaturas XML, inclusive integrações SAML.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Criticidade: Alta, conforme o aviso GHSA-mwcm-wf7h-hmgq, sem CVE atribuída;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A presença do xmlseclibs, por si só, não caracteriza bypass de login. A publicação não menciona exploração ativa nem PoC pública.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (Rob Richards/xmlseclibs):</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">O mantenedor do xmlseclibs lançou versões corrigidas que rejeitam chaves HMAC ausentes ou vazias na verificação:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">xmlseclibs 3.x: Versão 3.2.1 ou superior;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">xmlseclibs 4.x e 5.x: Versão 5.0.3 ou superior.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o xmlseclibs da ramificação 3.x para a versão 3.2.1;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o xmlseclibs das ramificações 4.x e 5.x para a versão 5.0.3;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar o composer.lock implantado em busca de robrichards/xmlseclibs, inclusive como dependência indireta;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Confirmar que o ambiente usa PHP 8.3 ou superior antes de migrar para a ramificação 5.x;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar se há nova versão do pacote dependente que permita a versão corrigida;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Confirmar que a versão corrigida está em execução após a implantação;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Testar se documentos válidos são aceitos e se chaves ausentes ou vazias fazem a verificação falhar.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Garantir que a verificação seja interrompida quando a chave esperada estiver ausente ou vazia;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Manter o HMAC-SHA1 desativado na ramificação 5.x, salvo quando for necessário.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Cyber Security News - Critical Flaw in xmlseclibs PHP Library With 101 Million Installs Lets Hackers Forge Signed XML Documents<br><a href="https://cybersecuritynews.com/xmlseclibs-php-library-flaw/" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://cybersecuritynews.com/xmlseclibs-php-library-flaw/</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:10pt;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:10pt;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Time de Cibersegurança - Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
