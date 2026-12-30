@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Vulnerabilidade no glibc do Linux (CVE-2026-136270)</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:12pt;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:10pt;line-height:1.4;color:#6e7191;">30/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:10pt;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Vulnerabilidade no glibc do Linux (CVE-2026-136270)</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <!--SO_BOLETIM-->
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>Linux</td>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">CVE</span><br>CVE-2026-136270</td>
+        </tr></table>
+      </td></tr>
+      <!--/SO_BOLETIM-->
+      <tr><td class="px" style="padding:28px 36px 12px 36px;word-break:break-word;overflow-wrap:anywhere;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Vulnerabilidade no glibc permite elevação local de privilégios para root no Linux sem senha de administrador</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">O projeto GNU C Library divulgou em 8 de dezembro de 2026 uma vulnerabilidade no glibc. Pesquisadores demonstraram no Debian 12 a obtenção de root antes de o utilitário su exibir o pedido de senha.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A falha permite que um usuário com acesso limitado obtenha privilégios de root sem senha de administrador. A exploração é local e exige que o atacante já consiga executar código na máquina.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa é a variável OUTPUT_CHARSET, que deveria ser bloqueada em programas executados em modo seguro. A conversão de uma mensagem traduzida pode apagar o marcador de fim do texto e levar à leitura de dados adjacentes como instruções de formatação. São afetadas as versões upstream 2.2 a 2.44.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">GNU C Library (glibc) upstream: versões 2.2 a 2.44;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Distribuições com root confirmado em versões testadas: Debian, Ubuntu, Red Hat Enterprise Linux, Fedora, Amazon Linux, Arch e openSUSE.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Sistemas Linux baseados em glibc com traduções instaladas, incluindo pacotes antigos como Debian 11 e Red Hat Enterprise Linux 8.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Elevação local de privilégios de usuário limitado para root;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Controle total do sistema sem autenticação de administrador;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Abuso de utilitários privilegiados, como o su, antes do pedido de senha;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente hosts Linux compartilhados e sistemas que executam código de usuários menos confiáveis, causando comprometimento completo do servidor.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado pelo repasse indevido da variável OUTPUT_CHARSET a programas em modo seguro, quebrando a proteção de processos privilegiados;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro é reproduzido quando um programa privilegiado exibe uma mensagem traduzida e as traduções necessárias estão instaladas;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não permite obter root remotamente apenas acessando o servidor pela internet, o problema ocorre localmente em sistemas que usam glibc;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente ambientes com imagens desktop e hosts compartilhados, enquanto Alpine e sistemas baseados em musl não são afetados.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A vulnerabilidade recebeu severidade Alta (7.8) e a publicação não informa exploração ativa;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A técnica demonstrada remonta a duas alterações de 2020, e imagens Ubuntu servidor e nuvem testadas não continham as traduções necessárias sem pacote de idioma adicional.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (GNU C Library):</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A GNU C Library lançou uma atualização que corrige o tratamento da variável OUTPUT_CHARSET e restaura o bloqueio dessa configuração em programas privilegiados:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">glibc upstream: Versão 2.45 ou superior;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Pacotes glibc das distribuições: Versão corrigida indicada no aviso do fabricante para a CVE-2026-136270 ou superior.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Instalar o pacote glibc corrigido pelo gerenciador de pacotes da distribuição;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar o pacote instalado contra o aviso do fabricante para a CVE-2026-136270;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Priorizar hosts Linux compartilhados e sistemas que executam código de usuários menos confiáveis;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Considerar o status de correção da distribuição, e não apenas o número da versão upstream.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Manter a aplicação da correção como prioridade, pois instalação mínima ou ausência de pacote de idioma não substitui o patch;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Monitorar os canais oficiais da distribuição para aplicar o pacote corrigido assim que disponível.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Cyber Security News - 26-Year-Old Linux glibc Flaw Lets Users Gain Root Access Without an Admin Password<br><a href="https://cybersecuritynews.com/linux-glibc-privilege-escalation/" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://cybersecuritynews.com/linux-glibc-privilege-escalation/</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Openwall oss-security - The GNU C Library security advisories update for 2026-12-08<br><a href="https://www.openwall.com/lists/oss-security/2026/12/08/8" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://www.openwall.com/lists/oss-security/2026/12/08/8</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: CVE.org - CVE-2026-136270<br><a href="https://www.cve.org/CVERecord?id=CVE-2026-136270" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://www.cve.org/CVERecord?id=CVE-2026-136270</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:10pt;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:10pt;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Time de Cibersegurança - Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
