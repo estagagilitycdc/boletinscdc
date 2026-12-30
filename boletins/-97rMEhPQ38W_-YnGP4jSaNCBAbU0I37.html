@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Correções de segurança e suporte pós-quântico no OpenSSH</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:12pt;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:10pt;line-height:1.4;color:#6e7191;">30/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:10pt;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Correções de segurança e suporte pós-quântico no OpenSSH</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <!--SO_BOLETIM-->
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>OpenSSH</td>
+        </tr></table>
+      </td></tr>
+      <!--/SO_BOLETIM-->
+      <tr><td class="px" style="padding:28px 36px 12px 36px;word-break:break-word;overflow-wrap:anywhere;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">OpenSSH 10.7 corrige falha explorável no cliente SSH e atualiza recursos de criptografia</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Em 28 de dezembro de 2026, o projeto OpenSSH lançou a versão 10.7 e sua variante portátil 10.7p1, corrigindo uma vulnerabilidade de use-after-free no cliente SSH.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A falha pode ser explorada remotamente quando o cliente usa um modo proxy não padrão com multiplexação de sessões para se conectar a um servidor confiável, mas malicioso. A atualização também corrige um problema separado na verificação de contas locais associadas a identidades Kerberos no servidor.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A vulnerabilidade do cliente foi identificada como ANT-2026-RUCPB143. As notas de versão não informam os intervalos de versões anteriores afetados. A correção está disponível no OpenSSH 10.7 e 10.7p1.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Cliente OpenSSH: versões anteriores à 10.7, quando utilizada multiplexação de sessões com o modo proxy não padrão e conexão a servidor confiável malicioso;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Servidor OpenSSH: versões anteriores à 10.7, quanto ao problema separado na verificação de autorização de contas Kerberos.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Clientes e servidores que utilizam OpenSSH. A exploração no cliente depende da conexão SSH por modo proxy não padrão com multiplexação de sessões.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Possível exploração remota do cliente SSH por use-after-free;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Possibilidade de um servidor malicioso comprometer o cliente nas condições específicas descritas;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Falha separada na verificação da conta local autorizada para uma identidade Kerberos;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente estações administrativas, servidores de compilação e hosts de salto que executam o cliente SSH vulnerável, podendo expô-los a servidores confiáveis comprometidos.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado por um use-after-free no cliente SSH, quebrando a segurança da conexão em condições específicas;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A exploração requer multiplexação de sessões e o modo proxy não padrão “-O proxy”, além de uma conexão com servidor confiável, porém malicioso;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não afeta conexões SSH comuns que não utilizam esse modo. O problema ocorre no sistema que inicia a conexão;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta sistemas que executam clientes ou servidores OpenSSH vulneráveis.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A versão 10.7 acrescenta suporte a assinaturas e certificados híbridos que combinam ML-DSA-87 e ECDSA na curva NIST P-384;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A atualização altera nomes de alguns sockets de conexão compartilhada, que deixam de corresponder aos criados por versões anteriores nas configurações afetadas.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (OpenSSH):</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">O projeto OpenSSH lançou uma atualização que corrige a vulnerabilidade no cliente e o problema separado de verificação Kerberos no servidor:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">OpenSSH: versão 10.7 ou superior;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">OpenSSH portátil: versão 10.7p1 ou superior.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar os pacotes OpenSSH nos sistemas que iniciam conexões SSH;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar também os servidores OpenSSH para corrigir o problema de verificação Kerberos;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Priorizar a verificação de estações administrativas, servidores de compilação e hosts de salto;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Testar tarefas que reutilizam conexões SSH antes de ampliar a implantação;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar configurações que utilizam multiplexação de sessões e o modo proxy não padrão;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Avaliar a integração opcional com LDNS e mantê-la desabilitada, salvo necessidade;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Testar suporte a assinaturas híbridas nos clientes, servidores e automações antes de alterar chaves.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Evitar o uso do modo proxy não padrão com multiplexação de sessões para conexões com servidores que possam ser maliciosos;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Monitorar atualizações de pacotes OpenSSH e planejar a implantação da versão corrigida.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Cyber Security News - OpenSSH 10.7 Released With Remote Client Vulnerability Fix and Post-Quantum Cryptography<br><a href="https://cybersecuritynews.com/openssh-10-7-released/" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://cybersecuritynews.com/openssh-10-7-released/</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: OpenSSH - OpenSSH: Release Notes<br><a href="https://www.openssh.org/releasenotes.html" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://www.openssh.org/releasenotes.html</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:10pt;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:10pt;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Time de Cibersegurança - Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
