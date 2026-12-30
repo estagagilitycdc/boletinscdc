@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Boletim de Segurança Agility - Vulnerabilidade no kernel Linux (CVE-2026-157840)</title>
+<style>
+  @media (max-width: 520px) {
+    .px { padding-left: 20px !important; padding-right: 20px !important; }
+    .fact { display: block !important; width: auto !important; }
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f3ff;font-family:Helixa,Figtree,'Segoe UI',Arial,Helvetica,sans-serif;color:#212225;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f3ff" style="background:#f4f3ff;">
+  <tr><td align="center" style="padding:28px 12px;">
+    <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:640px;width:100%;background:#ffffff;border:1px solid #e6e4f5;border-radius:16px;overflow:hidden;">
+      <tr><td class="px" bgcolor="#ffffff" style="background:#ffffff;padding:26px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td align="left" valign="middle"><img src="https://estagagilitycdc.github.io/boletinscdc/boletins/logo-agility.png" width="126" height="42" alt="Agility" style="display:block;border:0;width:126px;height:42px;font-family:Aceh,Outfit,'Segoe UI',Arial,sans-serif;font-size:12pt;font-weight:700;color:#005eeb;"></td>
+          <td align="right" valign="middle" style="font-size:10pt;line-height:1.4;color:#6e7191;">30/12/2026</td>
+        </tr></table>
+      </td></tr>
+      <tr><td class="px" bgcolor="#005eeb" style="background:#005eeb;padding:30px 36px 32px 36px;">
+        <div style="font-size:10pt;line-height:1.4;color:#ffffff;">Alerta de Segurança</div>
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#ffffff;font-weight:700;margin-top:8px;">Boletim de Segurança Agility - Vulnerabilidade no kernel Linux (CVE-2026-157840)</div>
+      </td></tr>
+      <tr><td height="6" bgcolor="#fc7d37" style="background:#fc7d37;height:6px;line-height:6px;font-size:0;">&nbsp;</td></tr>
+      <!--SO_BOLETIM-->
+      <tr><td class="px" bgcolor="#f4f3ff" style="background:#f4f3ff;padding:18px 36px 8px 36px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+          <td class="fact" width="36%" valign="top" style="padding:0 12px 12px 0;font-size:12pt;line-height:1.45;color:#212225;font-weight:700;"><span style="font-size:10pt;font-weight:400;color:#5b5e7d;">Tecnologia</span><br>Linux</td>
+        </tr></table>
+      </td></tr>
+      <!--/SO_BOLETIM-->
+      <tr><td class="px" style="padding:28px 36px 12px 36px;word-break:break-word;overflow-wrap:anywhere;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.45;font-weight:600;color:#212225;margin:0 0 8px 0;">Vulnerabilidade ConfusedTCP no kernel Linux permite derrubar servidores remotamente sem autenticação</div>
+        <h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Descrição da Vulnerabilidade</h2>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Uma vulnerabilidade chamada ConfusedTCP foi divulgada no kernel Linux, com registro CVE publicado em 29 de dezembro de 2026. A falha está no código de rede do kernel e permite que um atacante remoto derrube um servidor sem correção, sem fazer login.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Em teste na nuvem, um servidor com Nginx em Ubuntu 24.04 padrão sofreu kernel panic após 48 minutos. Em teste controlado no Debian, foi obtida execução remota de código com a randomização de endereços do kernel desativada. A publicação não menciona exploração ativa.</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">A causa é uma confusão de tipos: o kernel aplica um erro ICMPv4 a um socket que envia apenas tráfego IPv6 e depois lê memória além do limite reservado. São afetadas as versões a partir da 2.6.12 anteriores às 6.18.71, 7.3.11 e 7.4.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Produtos e Versões Afetadas</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Segundo a publicação analisada, os impactos ocorreram em:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel Linux: versões a partir da 2.6.12 anteriores às 6.18.71, 7.3.11 e 7.4;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel Linux: ramificações estáveis 6.12, 6.6 e 6.1, sem correção disponível na divulgação.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Fontes adicionais confirmam que o problema impacta:</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Sistemas com suporte a IPv4 e IPv6 que expõem uma porta TCP, além de túneis L2TP sobre UDP e IPv6.</p>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Impacto Potencial</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">A falha gera:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel panic e queda remota do servidor sem autenticação;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Leitura de memória fora dos limites no kernel;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Possível execução remota de código em condições controladas;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Afeta especialmente servidores expostos à internet com IPv4 e IPv6 ativos, causando indisponibilidade dos serviços hospedados.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Principais Características da Ameaça</h2>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O problema é causado por confusão de tipos entre rotas IPv4 e IPv6, quebrando o tratamento de erros ICMP nos sockets;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O erro é reproduzido após o envio de erros ICMPv4 forjados, sem depender de condição de corrida no kernel;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha não impacta o Nginx, o problema ocorre no código de rede do kernel Linux;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">A falha afeta principalmente organizações com servidores Linux sem correção que expõem portas TCP em pilha dupla.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Observações Complementares:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">CVSS 3.1: Alta (8.1);</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">O pesquisador não divulgou código de prova de conceito e a publicação não relata exploração ativa.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Recomendações de Mitigação</h2>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Correção Oficial (Linux):</p>
+<p style="text-align:justify;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">O projeto Linux lançou correções que impedem o tratamento de erros IPv4 em sockets que enviam apenas IPv6:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel Linux: Versão 7.4 ou superior;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel Linux: Versão 7.3.11 ou superior;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Kernel Linux: Versão 6.18.71 ou superior.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Ações Recomendadas:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Atualizar o kernel para uma versão corrigida;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar o boletim da distribuição Linux para o pacote corrigido;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Priorizar servidores expostos à internet que aceitam tráfego IPv4 e IPv6;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Priorizar hosts que executam túneis L2TP sobre UDP e IPv6;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Reiniciar o servidor após a atualização, quando necessário;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Verificar se o servidor está executando o kernel corrigido;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Monitorar a disponibilidade de correções para as ramificações 6.12, 6.6 e 6.1.</li></ul>
+<p style="font-size:12pt;line-height:1.5;margin:18px 0 8px 0;color:#212225;font-weight:700;">Em casos onde a atualização não pode ser aplicada imediatamente:</p>
+<ul style="margin:0 0 14px 0;padding:0 0 0 22px;"><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Revisar com o time de redes uma filtragem temporária de tráfego ICMP específico;</li><li style="text-align:justify;font-size:12pt;line-height:1.6;margin:0 0 6px 0;color:#3b3c52;">Evitar o bloqueio total de ICMP, que pode interromper conexões normais.</li></ul>
+<h2 style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.4;color:#005eeb;margin:30px 0 12px 0;padding:0 0 8px 0;border-bottom:1px solid #d4d1ea;font-weight:700;">Referências:</h2>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Cyber Security News - 14-Year-Old Linux ConfusedTCP Flaw Lets Hackers Crash Servers Remotely Without Login<br><a href="https://cybersecuritynews.com/linux-confusedtcp-flaw/" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://cybersecuritynews.com/linux-confusedtcp-flaw/</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: CVE Program (CVE.org) - CVE-2026-157840<br><a href="https://www.cve.org/CVERecord?id=CVE-2026-157840" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://www.cve.org/CVERecord?id=CVE-2026-157840</a></p>
+<p style="text-align:left;font-size:12pt;line-height:1.65;margin:0 0 12px 0;color:#3b3c52;">Link: Kernel.org - ipv4: ignore ICMP errors for IPv6 sockets that never send IPv4<br><a href="https://git.kernel.org/stable/c/6c23601a4d48029c7193d2727be3395cdb704cd1" style="color:#005eeb;text-decoration:underline;word-break:break-all;">https://git.kernel.org/stable/c/6c23601a4d48029c7193d2727be3395cdb704cd1</a></p>
+      </td></tr>
+      <tr><td class="px" bgcolor="#212225" style="background:#212225;padding:26px 36px 28px 36px;font-size:10pt;line-height:1.65;color:#d6d5ea;">
+        <div style="font-family:Aceh,Outfit,'Segoe UI',Arial,Helvetica,sans-serif;font-size:10pt;font-weight:600;color:#ffffff;margin:0 0 8px 0;">Time de Cibersegurança - Agility</div>
+        Este boletim é enviado pelo time de Cibersegurança da Agility Networks com base em publicações oficiais de fabricantes e fontes especializadas.
+        Em caso de dúvidas, procure seu contato técnico na Agility.<br><br>
+        &copy; 2026 Agility Networks &middot; <a href="$[LI:UNSUBSCRIBE]$" style="color:#ffffff;text-decoration:underline;">Cancelar inscrição</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
